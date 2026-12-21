@@ -26,7 +26,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* ================= СЕТКА И ОБРАМЛЕНИЕ ================= */
+    /* сетка+обрам */
     .poster {
       position: relative;
       width: 100%;
@@ -35,7 +35,7 @@
       flex-direction: column;
     }
 
-    /* Декоративные рамки/палочки и кресты */
+    /* декоративные щтучки */
     .section {
       position: relative;
       width: 100%;
@@ -63,7 +63,7 @@
       padding: clamp(16px, 3vw, 36px);
     }
 
-    /* Угловые кресты */
+    /* кресты */
     .cross {
       position: absolute;
       font-family: monospace;
@@ -79,7 +79,7 @@
     .cross.bl { bottom: 8px; left: 10px; }
     .cross.br { bottom: 8px; right: 10px; }
 
-    /* Обрамляющие палочки */
+    /* палочьки */
     .ticks {
       display: flex;
       justify-content: space-between;
@@ -93,7 +93,7 @@
       user-select: none;
     }
 
-    /* ================= 1. ГИФКА В САМОМ ВЕРХУ ================= */
+    /* гифка */
     .top-gif-wrap {
       width: 100%;
       border-bottom: var(--border-w) solid var(--bg-acid);
@@ -109,7 +109,7 @@
       display: block;
     }
 
-    /* Если файл гифки ещё не подставлен, показываем аккуратный фон */
+    /* страховка */
     .top-gif-fallback {
       width: 100%;
       height: clamp(140px, 28vw, 340px);
@@ -132,7 +132,7 @@
         );
     }
 
-    /* ================= 2. БЕГУЩАЯ СТРОКА ================= */
+    /* бегущая строчечкк */
     .marquee {
       width: 100%;
       overflow: hidden;
@@ -162,7 +162,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ================= 3. ОСНОВНАЯ ВЕРХНЯЯ ЧАСТЬ ================= */
+    /* верхняя частт */
     .hero-grid {
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -171,7 +171,7 @@
       padding: clamp(16px, 3vw, 32px) 0;
     }
 
-    /* Боковая жирная надпись MILE-01 с глитчем */
+    /* надпись mile 01 */
     .side-brand {
       writing-mode: vertical-rl;
       transform: rotate(180deg);
@@ -182,7 +182,7 @@
       user-select: none;
     }
 
-    /* Центр тёмной секции */
+    /* центр */
     .hero-center {
       display: flex;
       flex-direction: column;
@@ -219,7 +219,7 @@
       background: currentColor;
     }
 
-    /* ================= 4. КОЛЕСО (БЕЗ ТЕНИ, КЛИК-ПАУЗА НА CSS) ================= */
+    /* колесико */
     #wheel-toggle {
       position: absolute;
       opacity: 0;
@@ -246,7 +246,7 @@
       box-shadow: none;
     }
 
-    /* Повторный клик снимает галочку и возвращает движение */
+    /* интерактив колесико */
     #wheel-toggle:checked + .wheel-label .wheel-svg {
       animation-play-state: paused;
     }
@@ -256,7 +256,7 @@
       to   { transform: rotate(360deg); }
     }
 
-    /* ================= 5. ГЛИТЧ-ЭФФЕКТ ================= */
+    /* глитч */
     .glitch {
       position: relative;
       display: inline-block;
@@ -298,7 +298,7 @@
       96% { transform: translate(2px, 0); }
     }
 
-    /* ================= 6. ВТОРАЯ ЧАСТЬ (#A6FF00) ================= */
+    /* второй кусочек */
     .acid-header {
       display: flex;
       flex-direction: column;
@@ -316,7 +316,7 @@
       letter-spacing: -0.02em;
     }
 
-    /* Радио-инпуты для интерактивности кнопок без JS */
+    /* радио инпут */
     .mode-radio {
       position: absolute;
       opacity: 0;
@@ -360,7 +360,7 @@
       transform: translateY(1px);
     }
 
-    /* Активное состояние выбранной кнопки */
+    /* выбирать кнопки */
     #mode-rally:checked ~ .buttons-row label[for="mode-rally"],
     #mode-classic:checked ~ .buttons-row label[for="mode-classic"],
     #mode-drift:checked ~ .buttons-row label[for="mode-drift"] {
@@ -368,7 +368,7 @@
       color: var(--bg-acid);
     }
 
-    /* Отклик-строка при нажатии на кнопку */
+    /* строчка отклик */
     .mode-output {
       max-width: 980px;
       margin: clamp(18px, 3vw, 32px) auto 0;
@@ -402,7 +402,7 @@
       text-transform: uppercase;
     }
 
-    /* ================= АДАПТИВ ================= */
+    /* адаптивчик */
     @media (max-width: 780px) {
       .hero-grid {
         grid-template-columns: 1fr;
@@ -435,7 +435,7 @@
 <body>
   <main class="poster">
 
-    <!-- 1. ГИФКА В САМОМ ВЕРХУ -->
+    <!-- гифка -->
   <div class="top-gif-wrap">
   <img class="top-gif" src="hero.GIF" alt="MILE-01">
 </div>
@@ -443,7 +443,7 @@
       </div>
     </div>
 
-    <!-- 2. БЕГУЩАЯ СТРОКА БЕЗ ЧЁРТОЧЕК -->
+    <!-- бегущая строчка -->
     <div class="marquee" aria-label="MILE-01">
       <div class="marquee-track">
         <span class="marquee-item">MILE-01 ❯❯❯❯ ВСЁ В ТЕБЕ ЗАТОЧЕНО ПОД СКОРОСТЬ</span>
@@ -453,7 +453,7 @@
       </div>
     </div>
 
-    <!-- 3. ПЕРВАЯ ЧАСТЬ: ЧЁРНЫЙ ФОН -->
+    <!-- первая половинка -->
     <section class="section section-dark">
       <span class="cross tl">+</span>
       <span class="cross tr">+</span>
@@ -481,7 +481,7 @@
             </div>
           </div>
 
-          <!-- Сбоку крутящееся колесо БЕЗ ТЕНИ, стоп/старт по клику -->
+          <!-- колесико крутящееся -->
           <input type="checkbox" id="wheel-toggle" />
           <label for="wheel-toggle" class="wheel-label" aria-label="Колесо">
             <svg class="wheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -508,7 +508,7 @@
       </div>
     </section>
 
-    <!-- 4. ВТОРАЯ ЧАСТЬ: ЗЕЛЁНЫЙ ФОН (#A6FF00) -->
+    <!-- фон зелененький вырвиглазный -->
     <section class="section section-acid">
       <span class="cross tl">+</span>
       <span class="cross tr">+</span>
@@ -521,7 +521,7 @@
           <h2 class="paths-title">у тебя несколько путей</h2>
         </div>
 
-        <!-- Выбор режима через скрытые radio -->
+        <!-- скрытые радио -->
         <input class="mode-radio" type="radio" name="path-mode" id="mode-rally" />
         <input class="mode-radio" type="radio" name="path-mode" id="mode-classic" />
         <input class="mode-radio" type="radio" name="path-mode" id="mode-drift" checked />
