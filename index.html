@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILE-01</title>
+  <style>
+    :root {
+      --bg-dark: #000000;
+      --bg-acid: #A6FF00;
+      --border-w: 2px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Arial Black', 'Impact', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--bg-acid);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================= СЕТКА И ОБРАМЛЕНИЕ ================= */
+    .poster {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Декоративные рамки/палочки и кресты */
+    .section {
+      position: relative;
+      width: 100%;
+      padding: clamp(16px, 3vw, 40px);
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--bg-acid);
+      border-bottom: var(--border-w) solid var(--bg-acid);
+    }
+
+    .section-acid {
+      background: var(--bg-acid);
+      color: var(--bg-dark);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .frame-box {
+      position: relative;
+      border: var(--border-w) solid currentColor;
+      padding: clamp(16px, 3vw, 36px);
+    }
+
+    /* Угловые кресты */
+    .cross {
+      position: absolute;
+      font-family: monospace;
+      font-size: clamp(18px, 2.5vw, 28px);
+      font-weight: 900;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .cross.tl { top: 8px; left: 10px; }
+    .cross.tr { top: 8px; right: 10px; }
+    .cross.bl { bottom: 8px; left: 10px; }
+    .cross.br { bottom: 8px; right: 10px; }
+
+    /* Обрамляющие палочки */
+    .ticks {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: monospace;
+      font-size: clamp(12px, 1.5vw, 18px);
+      font-weight: 900;
+      letter-spacing: 0.25em;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    /* ================= 1. ГИФКА В САМОМ ВЕРХУ ================= */
+    .top-gif-wrap {
+      width: 100%;
+      border-bottom: var(--border-w) solid var(--bg-acid);
+      background: var(--bg-dark);
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    .top-gif {
+      width: 100%;
+      height: clamp(140px, 28vw, 340px);
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Если файл гифки ещё не подставлен, показываем аккуратный фон */
+    .top-gif-fallback {
+      width: 100%;
+      height: clamp(140px, 28vw, 340px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: var(--border-w) solid var(--bg-acid);
+      font-family: monospace;
+      font-size: clamp(12px, 1.8vw, 18px);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bg-acid);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #000000,
+          #000000 12px,
+          rgba(166, 255, 0, 0.12) 12px,
+          rgba(166, 255, 0, 0.12) 14px
+        );
+    }
+
+    /* ================= 2. БЕГУЩАЯ СТРОКА ================= */
+    .marquee {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: var(--border-w) solid var(--bg-acid);
+      padding: clamp(10px, 1.5vw, 16px) 0;
+      background: var(--bg-dark);
+      color: var(--bg-acid);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      width: max-content;
+      animation: marqueeScroll 18s linear infinite;
+    }
+
+    .marquee-item {
+      font-size: clamp(16px, 2.8vw, 34px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-right: clamp(32px, 5vw, 72px);
+    }
+
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ================= 3. ОСНОВНАЯ ВЕРХНЯЯ ЧАСТЬ ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: clamp(16px, 3vw, 48px);
+      padding: clamp(16px, 3vw, 32px) 0;
+    }
+
+    /* Боковая жирная надпись MILE-01 с глитчем */
+    .side-brand {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: clamp(28px, 5vw, 68px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 0.9;
+      user-select: none;
+    }
+
+    /* Центр тёмной секции */
+    .hero-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(12px, 2vw, 24px);
+    }
+
+    .symbol-mark {
+      font-size: clamp(22px, 3.6vw, 46px);
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .hero-statement {
+      font-size: clamp(18px, 3vw, 40px);
+      line-height: 1.1;
+      text-transform: uppercase;
+      font-weight: 900;
+      max-width: 18ch;
+    }
+
+    .v-bars {
+      display: flex;
+      gap: 6px;
+      height: clamp(18px, 2.5vw, 30px);
+    }
+    .v-bars span {
+      display: block;
+      width: 3px;
+      height: 100%;
+      background: currentColor;
+    }
+
+    /* ================= 4. КОЛЕСО (БЕЗ ТЕНИ, КЛИК-ПАУЗА НА CSS) ================= */
+    #wheel-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wheel-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      width: clamp(120px, 22vw, 260px);
+      height: clamp(120px, 22vw, 260px);
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: spinWheel 4.5s linear infinite;
+      /* Никаких теней */
+      filter: none;
+      box-shadow: none;
+    }
+
+    /* Повторный клик снимает галочку и возвращает движение */
+    #wheel-toggle:checked + .wheel-label .wheel-svg {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* ================= 5. ГЛИТЧ-ЭФФЕКТ ================= */
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .glitch::before {
+      transform: translate(-2px, 0);
+      opacity: 0.85;
+      clip-path: polygon(0 0, 100% 0, 100% 38%, 0 38%);
+      animation: glitchTop 2.6s infinite steps(2, end);
+    }
+
+    .glitch::after {
+      transform: translate(2px, 0);
+      opacity: 0.85;
+      clip-path: polygon(0 62%, 100% 62%, 100% 100%, 0 100%);
+      animation: glitchBot 2.1s infinite steps(2, end);
+    }
+
+    @keyframes glitchTop {
+      0%, 88%, 100% { transform: translate(0, 0); }
+      90% { transform: translate(-4px, -1px); }
+      94% { transform: translate(3px, 1px); }
+      97% { transform: translate(-2px, 0); }
+    }
+
+    @keyframes glitchBot {
+      0%, 84%, 100% { transform: translate(0, 0); }
+      87% { transform: translate(4px, 1px); }
+      92% { transform: translate(-3px, -1px); }
+      96% { transform: translate(2px, 0); }
+    }
+
+    /* ================= 6. ВТОРАЯ ЧАСТЬ (#A6FF00) ================= */
+    .acid-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(12px, 2vw, 20px);
+      margin-bottom: clamp(20px, 4vw, 44px);
+    }
+
+    .paths-title {
+      font-size: clamp(26px, 5.2vw, 68px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    /* Радио-инпуты для интерактивности кнопок без JS */
+    .mode-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .buttons-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(12px, 2.5vw, 28px);
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .mode-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(18px, 3vw, 30px) clamp(12px, 2vw, 24px);
+      border: 3px solid var(--bg-dark);
+      background: var(--bg-acid);
+      color: var(--bg-dark);
+      font-size: clamp(20px, 3vw, 38px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+
+    .mode-btn:hover {
+      background: var(--bg-dark);
+      color: var(--bg-acid);
+      transform: translateY(-2px);
+    }
+
+    .mode-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Активное состояние выбранной кнопки */
+    #mode-rally:checked ~ .buttons-row label[for="mode-rally"],
+    #mode-classic:checked ~ .buttons-row label[for="mode-classic"],
+    #mode-drift:checked ~ .buttons-row label[for="mode-drift"] {
+      background: var(--bg-dark);
+      color: var(--bg-acid);
+    }
+
+    /* Отклик-строка при нажатии на кнопку */
+    .mode-output {
+      max-width: 980px;
+      margin: clamp(18px, 3vw, 32px) auto 0;
+      border-top: 2px solid var(--bg-dark);
+      border-bottom: 2px solid var(--bg-dark);
+      padding: clamp(12px, 2vw, 18px) 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: monospace;
+      font-size: clamp(13px, 1.8vw, 20px);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .mode-msg { display: none; }
+    #mode-rally:checked   ~ .mode-output .msg-rally   { display: inline; }
+    #mode-classic:checked ~ .mode-output .msg-classic { display: inline; }
+    #mode-drift:checked   ~ .mode-output .msg-drift   { display: inline; }
+
+    .acid-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: clamp(20px, 4vw, 36px);
+      font-family: monospace;
+      font-size: clamp(12px, 1.5vw, 16px);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* ================= АДАПТИВ ================= */
+    @media (max-width: 780px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .side-brand {
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: clamp(32px, 10vw, 52px);
+      }
+
+      .wheel-label {
+        width: clamp(150px, 48vw, 220px);
+        height: clamp(150px, 48vw, 220px);
+      }
+
+      .buttons-row {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-output {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+
+    <!-- 1. ГИФКА В САМОМ ВЕРХУ -->
+  <div class="top-gif-wrap">
+  <img class="top-gif" src="hero.gif" alt="MILE-01">
+</div>
+        <span>+ + + &nbsp; ⋆.☆.⋆ &nbsp; MILE-01 &nbsp; + + +</span>
+      </div>
+    </div>
+
+    <!-- 2. БЕГУЩАЯ СТРОКА БЕЗ ЧЁРТОЧЕК -->
+    <div class="marquee" aria-label="MILE-01">
+      <div class="marquee-track">
+        <span class="marquee-item">MILE-01 ❯❯❯❯ ВСЁ В ТЕБЕ ЗАТОЧЕНО ПОД СКОРОСТЬ</span>
+        <span class="marquee-item">MILE-01 ❯❯❯❯ ВСЁ В ТЕБЕ ЗАТОЧЕНО ПОД СКОРОСТЬ</span>
+        <span class="marquee-item">MILE-01 ❯❯❯❯ ВСЁ В ТЕБЕ ЗАТОЧЕНО ПОД СКОРОСТЬ</span>
+        <span class="marquee-item">MILE-01 ❯❯❯❯ ВСЁ В ТЕБЕ ЗАТОЧЕНО ПОД СКОРОСТЬ</span>
+      </div>
+    </div>
+
+    <!-- 3. ПЕРВАЯ ЧАСТЬ: ЧЁРНЫЙ ФОН -->
+    <section class="section section-dark">
+      <span class="cross tl">+</span>
+      <span class="cross tr">+</span>
+      <span class="cross bl">+</span>
+      <span class="cross br">+</span>
+
+      <div class="frame-box">
+        <div class="ticks" aria-hidden="true">
+          <span>| | | | | | | | | | | | | | | | | | | | | | | | | | | | | |</span>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Боковая жирная надпись MILE-01 с глитчем -->
+          <div class="side-brand glitch" data-text="MILE-01">MILE-01</div>
+
+          <!-- Центр -->
+          <div class="hero-center">
+            <div class="symbol-mark">⋆.☆.⋆</div>
+            <div class="hero-statement">
+              ВСЁ В ТЕБЕ ЗАТОЧЕНО ПОД СКОРОСТЬ
+            </div>
+            <div class="v-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Сбоку крутящееся колесо БЕЗ ТЕНИ, стоп/старт по клику -->
+          <input type="checkbox" id="wheel-toggle" />
+          <label for="wheel-toggle" class="wheel-label" aria-label="Колесо">
+            <svg class="wheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- Шина -->
+              <circle cx="100" cy="100" r="94" fill="none" stroke="#A6FF00" stroke-width="10" />
+              <circle cx="100" cy="100" r="76" fill="none" stroke="#A6FF00" stroke-width="3" />
+              <!-- Спицы -->
+              <g stroke="#A6FF00" stroke-width="10" stroke-linecap="square">
+                <line x1="100" y1="24" x2="100" y2="176" />
+                <line x1="24" y1="100" x2="176" y2="100" />
+                <line x1="46" y1="46" x2="154" y2="154" />
+                <line x1="154" y1="46" x2="46" y2="154" />
+              </g>
+              <!-- Ступица -->
+              <circle cx="100" cy="100" r="22" fill="#000000" stroke="#A6FF00" stroke-width="6" />
+              <circle cx="100" cy="100" r="7" fill="#A6FF00" />
+            </svg>
+          </label>
+        </div>
+
+        <div class="ticks" aria-hidden="true">
+          <span>| | | | | | | | | | | | | | | | | | | | | | | | | | | | | |</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ВТОРАЯ ЧАСТЬ: ЗЕЛЁНЫЙ ФОН (#A6FF00) -->
+    <section class="section section-acid">
+      <span class="cross tl">+</span>
+      <span class="cross tr">+</span>
+      <span class="cross bl">+</span>
+      <span class="cross br">+</span>
+
+      <div class="frame-box">
+        <div class="acid-header">
+          <div class="symbol-mark">⋆.☆.⋆</div>
+          <h2 class="paths-title">у тебя несколько путей</h2>
+        </div>
+
+        <!-- Выбор режима через скрытые radio -->
+        <input class="mode-radio" type="radio" name="path-mode" id="mode-rally" />
+        <input class="mode-radio" type="radio" name="path-mode" id="mode-classic" />
+        <input class="mode-radio" type="radio" name="path-mode" id="mode-drift" checked />
+
+        <div class="buttons-row">
+          <label for="mode-rally" class="mode-btn">
+            <span class="glitch" data-text="ралли">ралли</span>
+          </label>
+          <label for="mode-classic" class="mode-btn">
+            <span class="glitch" data-text="классика">классика</span>
+          </label>
+          <label for="mode-drift" class="mode-btn">
+            <span class="glitch" data-text="дрифт">дрифт</span>
+          </label>
+        </div>
+
+        <div class="mode-output">
+          <span>+</span>
+          <span class="mode-msg msg-rally">РАЛЛИ ❯❯❯❯ ГРАВИЙ / ТАЙМИНГ / НОЧНЫЕ ДОПЫ</span>
+          <span class="mode-msg msg-classic">КЛАССИКА ❯❯❯❯ ТРАЕКТОРИЯ / ГРИП / ТЕМП</span>
+          <span class="mode-msg msg-drift">ДРИФТ ❯❯❯❯ УГОЛ / ДЫМ / КОНТРОЛЬ</span>
+          <span>+</span>
+        </div>
+
+        <div class="acid-footer">
+          <span>| | |</span>
+          <span>⋆.☆.⋆</span>
+          <span class="glitch" data-text="MILE-01">MILE-01</span>
+          <span>⋆.☆.⋆</span>
+          <span>| | |</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
